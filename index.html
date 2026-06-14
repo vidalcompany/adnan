@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه شبیه‌ساز واردات و محاسبات پلاک خودرو عدنان</title>
+    
+    <!-- Google Fonts: Vazirmatn for exceptional Persian legibility and Inter for modern coding styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons for modern dashboard elements -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkSlate: '#0f172a',
+                        cardBg: '#1e293b',
+                        accentGold: '#c5a059',
+                        accentGoldHover: '#b38f4a',
+                        neonGreen: '#10b981',
+                        neonRed: '#ef4444'
+                    },
+                    fontFamily: {
+                        vazir: ['Vazirmatn', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #0b0f19;
+            color: #f8fafc;
+            background-image: radial-gradient(circle at 10% 20%, rgba(30, 41, 59, 0.15) 0%, rgba(15, 23, 42, 0.4) 90.2%);
+        }
+        
+        /* Custom scrollbar to keep layout premium */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5a059;
+            border-radius: 4px;
+        }
+        
+        /* Sleek card hover effects */
+        .premium-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(197, 160, 89, 0.1);
+        }
+        .premium-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(197, 160, 89, 0.4);
+            box-shadow: 0 10px 25px -5px rgba(197, 160, 89, 0.1);
+        }
+        
+        /* Realistic Iranian Plate shadow and glow effects */
+        .plate-container {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen font-vazir p-4 md:p-8 flex flex-col justify-between">
+
+    <header class="max-w-7xl mx-auto w-full mb-8 flex flex-col md:flex-row justify-between items-center border-b border-slate-800 pb-6 gap-4">
+        <div class="flex items-center gap-4">
+            <!-- Custom Dynamic Car/Sailing Logo from previous iterations -->
+            <div class="w-14 h-14 bg-gradient-to-tr from-accentGold to-slate-700 rounded-xl flex items-center justify-center text-darkSlate font-bold text-2xl shadow-lg border border-accentGold/20">
+                <i class="fa-solid fa-ship text-darkSlate text-xl"></i>
+            </div>
+            <div>
+                <h1 class="text-2xl font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-slate-100 via-accentGold to-slate-300">
+                    عدنان اتو ایمپورت • ADNAN AUTO IMPORT
+                </h1>
+                <p class="text-xs text-slate-400 mt-1 font-mono tracking-widest uppercase">
+                    International Car Trade, Customs Logistics & Law Room
+                </p>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="px-3 py-1 bg-accentGold/10 text-accentGold border border-accentGold/20 rounded-full text-xs font-semibold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-accentGold animate-ping"></span>
+                قوانین گمرکی بروزرسانی ۲۰۲۶
+            </span>
+            <div class="text-left text-xs text-slate-400 font-mono hidden md:block">
+                <span>PORT: EMIRATES & REGIONAL PORTS</span><br>
+                <span>DESTINATION: IRAN (WIPO APPROVED)</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-8">
+        
+        <!-- COLUMN 1: INTERACTIVE CONTROL PANEL (Left Side - 5/12 grid span) -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+            
+            <!-- FORM CARD: INPUT SPECS -->
+            <div class="bg-cardBg rounded-2xl p-6 shadow-xl border border-slate-800">
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="fa-solid fa-sliders text-accentGold text-xl"></i>
+                    <h2 class="text-lg font-bold text-slate-100">تنظیمات و مشخصات خودروی وارداتی</h2>
+                </div>
+                
+                <!-- Import Categories -->
+                <div class="mb-5">
+                    <label class="block text-sm font-semibold text-slate-300 mb-3">۱. شیوه یا دسته ثبت‌نامی واردات</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" onclick="setCategory('commercial')" id="btn-cat-commercial" class="py-3 px-2 rounded-xl border text-center transition-all duration-200 bg-slate-800 border-accentGold text-accentGold flex flex-col items-center gap-2">
+                            <i class="fa-solid fa-truck-container text-lg"></i>
+                            <span class="text-xs font-bold">واردات قطعی تجاری</span>
+                        </button>
+                        <button type="button" onclick="setCategory('temporary')" id="btn-cat-temporary" class="py-3 px-2 rounded-xl border text-center transition-all duration-200 bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800/50 flex flex-col items-center gap-2">
+                            <i class="fa-solid fa-calendar-days text-lg"></i>
+                            <span class="text-xs font-bold">ورود موقت (ترانزیت)</span>
+                        </button>
+                        <button type="button" onclick="setCategory('freezone')" id="btn-cat-freezone" class="py-3 px-2 rounded-xl border text-center transition-all duration-200 bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800/50 flex flex-col items-center gap-2">
+                            <i class="fa-solid fa-map-location-dot text-lg"></i>
+                            <span class="text-xs font-bold">تردد در مناطق آزاد</span>
+                        </button>
+                        <button type="button" onclick="setCategory('veteran')" id="btn-cat-veteran" class="py-3 px-2 rounded-xl border text-center transition-all duration-200 bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800/50 flex flex-col items-center gap-2">
+                            <i class="fa-solid fa-award text-lg"></i>
+                            <span class="text-xs font-bold">سهمیه خاص جانبازان</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fuel Type selection -->
+                <div class="mb-5">
+                    <label class="block text-sm font-semibold text-slate-300 mb-3">۲. نوع پیشرانه و سوخت خودرو</label>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button type="button" onclick="setFuel('gasoline')" id="btn-fuel-gasoline" class="py-2.5 rounded-lg border text-xs font-bold transition-all bg-slate-800 border-accentGold text-accentGold">
+                            بنزینی
+                        </button>
+                        <button type="button" onclick="setFuel('hybrid')" id="btn-fuel-hybrid" class="py-2.5 rounded-lg border text-xs font-bold transition-all bg-slate-900 border-slate-800 text-slate-400">
+                            هیبرید
+                        </button>
+                        <button type="button" onclick="setFuel('plugin')" id="btn-fuel-plugin" class="py-2.5 rounded-lg border text-xs font-bold transition-all bg-slate-900 border-slate-800 text-slate-400">
+                            پلاگین
+                        </button>
+                        <button type="button" onclick="setFuel('electric')" id="btn-fuel-electric" class="py-2.5 rounded-lg border text-xs font-bold transition-all bg-slate-900 border-slate-800 text-slate-400">
+                            تمام برقی
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Engine Displacement (cc) Slider -->
+                <div class="mb-5" id="displacement-container">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="text-sm font-semibold text-slate-300">۳. حجم موتور (سی‌سی)</label>
+                        <span id="cc-value-badge" class="px-2 py-0.5 bg-accentGold/10 text-accentGold border border-accentGold/20 rounded text-xs font-mono font-bold">2000 CC</span>
+                    </div>
+                    <input type="range" id="cc-slider" min="0" max="4500" step="100" value="2000" oninput="updateCC(this.value)" class="w-full accent-accentGold cursor-pointer bg-slate-700 h-2 rounded-lg">
+                    <div class="flex justify-between text-[10px] text-slate-500 mt-1 font-mono">
+                        <span>1000 cc</span>
+                        <span>1500 cc</span>
+                        <span>2500 cc (مرز پلاک ملی)</span>
+                        <span>4000+ cc</span>
+                    </div>
+                </div>
+
+                <!-- Manufacturing Year Dropdown -->
+                <div class="mb-5">
+                    <label class="block text-sm font-semibold text-slate-300 mb-2">۴. سال ساخت خودرو (میلادی)</label>
+                    <div class="relative">
+                        <select id="year-select" onchange="updateYear(this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-xl py-3 px-4 text-slate-200 text-sm focus:outline-none focus:border-accentGold appearance-none font-mono">
+                            <option value="2026" selected>2026 (صفر کیلومتر جدید)</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022 (کارکرده - ۵ ساله)</option>
+                            <option value="2021">2021 (کارکرده - ۵ ساله)</option>
+                            <option value="2020">2020 (محدوده ریسک تایید قانون)</option>
+                            <option value="2010">2010 (خارج از رده واردات استاندارد)</option>
+                            <option value="1970">1970 (بخش ویژه عتیقه / پلاک کلاسیک)</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center px-4 text-slate-400">
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cylinders Selection -->
+                <div class="mb-5">
+                    <label class="block text-sm font-semibold text-slate-300 mb-2">۵. تعداد سیلندر موتور</label>
+                    <div class="grid grid-cols-4 gap-2 font-mono">
+                        <button type="button" onclick="setCylinder(3)" id="btn-cyl-3" class="py-2 bg-slate-900 border border-slate-800 hover:border-accentGold/30 text-slate-400 rounded-lg text-sm transition-all">3</button>
+                        <button type="button" onclick="setCylinder(4)" id="btn-cyl-4" class="py-2 bg-slate-800 border border-accentGold text-accentGold rounded-lg text-sm transition-all">4</button>
+                        <button type="button" onclick="setCylinder(6)" id="btn-cyl-6" class="py-2 bg-slate-900 border border-slate-800 hover:border-accentGold/30 text-slate-400 rounded-lg text-sm transition-all">6</button>
+                        <button type="button" onclick="setCylinder(8)" id="btn-cyl-8" class="py-2 bg-slate-900 border border-slate-800 hover:border-accentGold/30 text-slate-400 rounded-lg text-sm transition-all">8+</button>
+                    </div>
+                </div>
+
+                <!-- Custom Cost Simulator Field (USD) -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-300 mb-2">۶. قیمت خرید فاکتور ارز ارزیابی (دلار آمریکا / درهم)</label>
+                    <div class="relative">
+                        <input type="number" id="car-price-usd" value="25000" oninput="updatePrice(this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-xl py-3 px-4 pl-12 text-slate-200 text-sm focus:outline-none focus:border-accentGold font-mono">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 font-mono text-xs">
+                            USD ($)
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- COLUMN 2: VISUAL SIMULATOR & COMPLIANCE SUMMARY (Right Side - 7/12 grid span) -->
+        <section class="lg:col-span-7 flex flex-col gap-6">
+            
+            <!-- SIMULATOR SCREEN CARD -->
+            <div class="bg-cardBg rounded-2xl p-6 shadow-xl border border-slate-800 flex flex-col items-center">
+                <div class="w-full flex justify-between items-center mb-6">
+                    <span class="text-xs font-bold text-slate-400 tracking-wider flex items-center gap-1.5 uppercase">
+                        <span class="w-2.5 h-2.5 rounded-full bg-neonGreen animate-pulse"></span>
+                        شبیه‌ساز تصویر پلاک و مدل تخصیص
+                    </span>
+                    <button onclick="copyReport()" class="text-xs text-accentGold hover:text-accentGoldHover font-bold flex items-center gap-1">
+                        <i class="fa-regular fa-copy"></i>
+                        کپی گزارش قوانین این خودرو
+                    </button>
+                </div>
+
+                <!-- THE DYNAMIC LICENSE PLATE RENDERER -->
+                <div class="w-full max-w-xl bg-slate-950 p-6 rounded-2xl border border-slate-800/80 flex flex-col items-center justify-center mb-6">
+                    
+                    <!-- Dynamic Plate Container -->
+                    <div id="license-plate" class="plate-container w-full max-w-md h-28 border-[3px] border-slate-900 rounded-md relative flex items-center bg-white text-black font-sans font-bold transition-all duration-300 select-none overflow-hidden">
+                        
+                        <!-- National Plate Content -->
+                        <div id="plate-content-national" class="w-full h-full flex items-center">
+                            <!-- Left I.R. IRAN Strip -->
+                            <div class="w-10 h-full bg-blue-800 flex flex-col justify-between items-center py-2 text-[8px] text-white">
+                                <div class="flex flex-col items-center gap-0.5">
+                                    <div class="w-5 h-3 bg-white flex flex-col justify-between overflow-hidden rounded-sm">
+                                        <div class="h-1 bg-green-600"></div>
+                                        <div class="h-1 bg-white"></div>
+                                        <div class="h-1 bg-red-600"></div>
+                                    </div>
+                                    <span class="scale-75 font-semibold">I.R.</span>
+                                </div>
+                                <span class="scale-75 font-semibold">IRAN</span>
+                            </div>
+                            <!-- Middle Numbers & Arabic Alphabet -->
+                            <div class="flex-1 flex justify-center items-center gap-6 text-4xl font-black font-serif tracking-widest pl-2">
+                                <span id="nat-num1" class="text-slate-900 font-sans">۱۲</span>
+                                <span id="nat-char" class="text-slate-900 font-vazir font-black">ب</span>
+                                <span id="nat-num2" class="text-slate-900 font-sans">۳۴۵</span>
+                            </div>
+                            <!-- Right Division Area -->
+                            <div class="w-16 h-full border-r-2 border-slate-900 flex flex-col justify-center items-center">
+                                <span class="text-[10px] text-slate-600">ایران</span>
+                                <span id="nat-prov" class="text-2xl font-black mt-1">۷۷</span>
+                            </div>
+                        </div>
+
+                        <!-- Temporary Transit (گذر موقت) Plate Content -->
+                        <div id="plate-content-temporary" class="w-full h-full hidden flex items-center bg-white">
+                            <!-- Left Strip like National -->
+                            <div class="w-10 h-full bg-blue-800 flex flex-col justify-between items-center py-2 text-[8px] text-white">
+                                <div class="flex flex-col items-center gap-0.5">
+                                    <div class="w-5 h-3 bg-white flex flex-col justify-between overflow-hidden rounded-sm">
+                                        <div class="h-1 bg-green-600"></div>
+                                        <div class="h-1 bg-white"></div>
+                                        <div class="h-1 bg-red-600"></div>
+                                    </div>
+                                    <span class="scale-75 font-semibold">I.R.</span>
+                                </div>
+                                <span class="scale-75 font-semibold">IRAN</span>
+                            </div>
+                            <!-- Temporary Specific Layout with 'گ' (Gozar Movaghat) -->
+                            <div class="flex-1 flex justify-between items-center px-4">
+                                <div class="flex flex-col text-left">
+                                    <span class="text-xs text-red-600 font-bold uppercase leading-none font-sans">TEMP</span>
+                                    <span class="text-xs text-slate-500 font-bold uppercase leading-none font-sans">TRANSIT</span>
+                                </div>
+                                <div class="flex items-center gap-4 text-3xl font-black">
+                                    <span id="temp-num1" class="text-slate-900 font-sans">۹۸</span>
+                                    <span class="text-red-600 font-vazir font-black border-2 border-red-600 px-1 rounded-md text-2xl">گ</span>
+                                    <span id="temp-num2" class="text-slate-900 font-sans">۷۶۵</span>
+                                </div>
+                            </div>
+                            <!-- Right Column Red Expiry strip -->
+                            <div class="w-16 h-full bg-red-600 text-white flex flex-col justify-center items-center py-1">
+                                <span class="text-[8px] font-bold">مهلت اعتبار</span>
+                                <span id="temp-expiry-day" class="text-sm font-bold font-mono">1405</span>
+                                <div class="w-4/5 h-[1px] bg-white/40 my-0.5"></div>
+                                <span id="temp-expiry-month" class="text-xs font-bold font-mono">06/30</span>
+                            </div>
+                        </div>
+
+                        <!-- Free Zone (منطقه آزاد) Plate Content -->
+                        <div id="plate-content-freezone" class="w-full h-full hidden flex flex-col bg-white">
+                            <!-- Upper half: Persian, Lower half: English -->
+                            <div class="flex-1 w-full flex items-center border-b border-slate-300">
+                                <!-- Left Section: Iran flag & Zone Name Persian -->
+                                <div class="w-24 h-full bg-blue-900 text-white flex items-center justify-start px-2 gap-2 text-[10px]">
+                                    <div class="w-4 h-2.5 bg-white flex flex-col justify-between overflow-hidden rounded-sm">
+                                        <div class="h-0.5 bg-green-600"></div>
+                                        <div class="h-0.5 bg-white"></div>
+                                        <div class="h-0.5 bg-red-600"></div>
+                                    </div>
+                                    <span id="zone-name-fa" class="font-bold">منطقه آزاد اروند</span>
+                                </div>
+                                <!-- Large Number Area -->
+                                <div class="flex-1 flex justify-center items-center text-2xl font-black tracking-widest text-slate-900">
+                                    <span id="zone-num-fa">۱۲۳۴۵</span>
+                                </div>
+                            </div>
+                            <div class="flex-1 w-full flex items-center">
+                                <!-- Left Section English Zone -->
+                                <div class="w-24 h-full bg-slate-900 text-white flex items-center justify-start px-2 gap-2 text-[9px] font-sans">
+                                    <span class="font-semibold text-slate-400">IRAN</span>
+                                    <span id="zone-name-en" class="font-bold text-accentGold uppercase">ARVAND</span>
+                                </div>
+                                <div class="flex-1 flex justify-center items-center text-xl font-bold tracking-widest text-slate-800 font-mono">
+                                    <span id="zone-num-en">12345</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Historical/Classic (پلاک تاریخی) Plate Content -->
+                        <div id="plate-content-classic" class="w-full h-full hidden flex items-center bg-amber-950 text-white border border-amber-800">
+                            <!-- Left Classic Strip -->
+                            <div class="w-10 h-full bg-slate-900 flex flex-col justify-between items-center py-2 text-[8px] text-white">
+                                <div class="flex flex-col items-center gap-0.5">
+                                    <div class="w-5 h-3 bg-white flex flex-col justify-between overflow-hidden rounded-sm">
+                                        <div class="h-1 bg-green-600"></div>
+                                        <div class="h-1 bg-white"></div>
+                                        <div class="h-1 bg-red-600"></div>
+                                    </div>
+                                    <span class="scale-75 font-semibold">I.R.</span>
+                                </div>
+                                <span class="scale-75 font-semibold">IRAN</span>
+                            </div>
+                            <div class="flex-1 flex justify-center items-center gap-6">
+                                <div class="flex flex-col items-center justify-center">
+                                    <span class="text-[10px] bg-amber-800 text-amber-100 px-1.5 py-0.5 rounded font-black uppercase tracking-wider">تاریخی</span>
+                                    <span class="text-[8px] font-mono text-amber-300">CLASSIC VEHICLE</span>
+                                </div>
+                                <div class="text-3xl font-black tracking-widest font-mono text-white">
+                                    <span>T - <span id="classic-num">500</span></span>
+                                </div>
+                            </div>
+                            <div class="w-16 h-full bg-slate-900 flex flex-col justify-center items-center">
+                                <span class="text-[9px] text-slate-400">شناسنامه</span>
+                                <span class="text-lg font-bold">میراث</span>
+                            </div>
+                        </div>
+
+                        <!-- Prohibited Import (ممنوع الورود) Plate Overlay State -->
+                        <div id="plate-content-prohibited" class="w-full h-full hidden flex items-center justify-center bg-rose-950/95 text-rose-200">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-triangle-exclamation text-3xl text-rose-500 animate-bounce"></i>
+                                <div class="flex flex-col">
+                                    <span class="font-black text-sm">غیرمجاز جهت دریافت پلاک در ایران</span>
+                                    <span class="text-[10px] text-rose-400">مشخصات فنی خلاف قوانین مصوب گمرکی است.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <!-- SVG Auto-Silhouette matching selected engine or status -->
+                    <div class="w-full flex justify-center items-center py-4 border-t border-slate-800/60 mt-4 gap-6">
+                        <div class="flex items-center gap-2 text-xs text-slate-400">
+                            <i id="car-silhouette-icon" class="fa-solid fa-car-side text-2xl text-accentGold transition-all duration-300"></i>
+                            <span id="car-silhouette-text">سدان لوکس تجاری / سهمیه فاکتور</span>
+                        </div>
+                        <div id="eco-status-indicator" class="flex items-center gap-1.5 text-xs text-slate-400 hidden">
+                            <i class="fa-solid fa-leaf text-emerald-500 animate-pulse"></i>
+                            <span>پیشرانه سبز (معاف از سقف تعرفه‌ای)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STATUS & DETAIL BADGES GRID -->
+                <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    
+                    <!-- Import Feasibility Badge -->
+                    <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 flex flex-col justify-between">
+                        <span class="text-[11px] text-slate-400 uppercase font-semibold">وضعیت مجاز قانونی</span>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span id="status-badge" class="px-3 py-1 text-xs font-black rounded-full flex items-center gap-1">
+                                <!-- JS Populated -->
+                            </span>
+                        </div>
+                        <p id="status-short-desc" class="text-[10px] text-slate-400 mt-2 leading-relaxed">
+                            در انتظار اعمال فرم مشخصات...
+                        </p>
+                    </div>
+
+                    <!-- Customs Duty Tariff Estimate -->
+                    <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 flex flex-col justify-between">
+                        <span class="text-[11px] text-slate-400 uppercase font-semibold">برآورد حقوق و عوارض گمرکی</span>
+                        <div class="mt-2">
+                            <span id="tariff-percent-badge" class="text-xl font-black text-accentGold font-mono">
+                                --%
+                            </span>
+                            <span class="text-xs text-slate-500 mr-1 block">از ارزش پایه اعلامی در سامانه گمرک TSC</span>
+                        </div>
+                        <p id="tariff-short-desc" class="text-[10px] text-slate-400 mt-2 leading-relaxed">
+                            محاسبه بر اساس نوع سوخت و حجم موتور.
+                        </p>
+                    </div>
+
+                    <!-- Vacation / Transit Duration Badge -->
+                    <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 flex flex-col justify-between">
+                        <span class="text-[11px] text-slate-400 uppercase font-semibold">حق تردد و میزان مرخصی کشوری</span>
+                        <div class="mt-2">
+                            <span id="leave-duration-badge" class="text-sm font-black text-slate-200">
+                                --
+                            </span>
+                        </div>
+                        <p id="leave-short-desc" class="text-[10px] text-slate-400 mt-2 leading-relaxed">
+                            شرایط خروج موقت از منطقه یا مرزها طبق مصوبات جاری.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- ESTIMATED IMPORT COST BREAKDOWN TABLE -->
+                <div class="w-full bg-slate-900/50 rounded-xl p-4 border border-slate-800/80 mb-6">
+                    <h3 class="text-xs font-bold text-slate-300 mb-3 flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-dollar-to-slot text-accentGold"></i>
+                        برآورد کل فرآیند واردات، ترخیص و تحویل به ایران (برآورد اولیه)
+                    </h3>
+                    <div class="space-y-2.5 text-xs text-slate-400 font-mono">
+                        <div class="flex justify-between border-b border-slate-800/60 pb-1.5">
+                            <span class="font-vazir">ارزش فاکتور اولیه خودرو (بر اساس دلار):</span>
+                            <span id="cost-base-usd" class="text-slate-200 font-bold">$25,000</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-800/60 pb-1.5">
+                            <span class="font-vazir">برآورد عوارض و تعرفه گمرک ورودی:</span>
+                            <span id="cost-tariff-irr" class="text-slate-200 font-bold">-- تومان</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-800/60 pb-1.5">
+                            <span class="font-vazir">هزینه ثبت سفارش، انبارداری و لجستیک (دبی/بندرعباس):</span>
+                            <span id="cost-logistics-irr" class="text-slate-200 font-bold">-- تومان</span>
+                        </div>
+                        <div class="flex justify-between pt-1 font-semibold text-sm">
+                            <span class="font-vazir text-accentGold">برآورد هزینه تمام شده تقریبی در ایران:</span>
+                            <span id="cost-grand-total" class="text-accentGold font-black">-- تومان</span>
+                        </div>
+                    </div>
+                    <div class="text-[9px] text-slate-500 font-vazir mt-3 leading-relaxed">
+                        * محاسبات بالا بر اساس نرخ تقریبی حواله ارزی آزاد (هر دلار معادل ۶۵,۰۰۰ تومان به عنوان مرجع فرضی سال ۲۰۲۶) تنظیم شده و صرفاً جنبه شبیه‌ساز راهنما دارد.
+                    </div>
+                </div>
+
+                <!-- LAW FEEDBACK CONTAINER -->
+                <div id="law-feedback-box" class="w-full p-4 rounded-xl border flex flex-col gap-2 text-xs">
+                    <!-- Dynamic Warnings/Compliance reasons injected here -->
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER REFERENCE HUB: IRAN IMPORT LAWS CHEAT SHEET -->
+    <footer class="max-w-7xl mx-auto w-full bg-cardBg rounded-2xl p-6 border border-slate-800 shadow-xl">
+        <h3 class="text-sm font-bold text-slate-200 mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-gavel text-accentGold"></i>
+            دانشنامه مرجع و قوانین کلیدی واردات خودرو به ایران (مورد تایید هلدینگ عدنان)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-400 leading-relaxed">
+            <div class="border-l border-slate-800/80 pl-4">
+                <h4 class="font-bold text-slate-300 mb-1.5 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 bg-accentGold rounded-full"></span>
+                    واردات خودروهای کارکرده (۵ سال ساخت)
+                </h4>
+                <p>
+                    طبق آیین‌نامه مصوب مجلس، واردات خودروهای با کارکرد حداکثر ۵ سال از زمان ساخت مجاز است. خودرو نباید تصادفی یا دارای نقایص فنی اساسی باشد. تطابق استانداردهای زیست‌محیطی (مانند یورو ۵ یا ۶) الزامی است.
+                </p>
+            </div>
+            <div class="border-l border-slate-800/80 pl-4">
+                <h4 class="font-bold text-slate-300 mb-1.5 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 bg-accentGold rounded-full"></span>
+                    قانون حجم موتور ۲۵۰۰ سی‌سی
+                </h4>
+                <p>
+                    ثبت سفارش و ترخیص قطعی خودروهای با حجم موتور بالای ۲۵۰۰ سی‌سی جهت پلاک ملی همچنان ممنوع است. این قبیل خودروها صرفاً در صورت دارا بودن مجوز هیئت وزیران، سهمیه‌های خاص دیپلماتیک یا پلاک گذر موقت امکان تردد دارند.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-slate-300 mb-1.5 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 bg-accentGold rounded-full"></span>
+                    ضوابط گذر موقت و خودروهای مناطق آزاد
+                </h4>
+                <p>
+                    خودروهای ترانزیت موقت حداکثر تا سقف ۶ ماه با تودیع ضمانت بانکی سنگین یا کارنه دوپاساژ معتبر مجاز به تردد در سراسر ایران هستند. خودروهای پلاک مناطق آزاد نیز در طول سال کلاً مجاز به دریافت ۱ ماه مرخصی تردد کشوری می‌باشند.
+                </p>
+            </div>
+        </div>
+        <div class="text-center text-[10px] text-slate-500 border-t border-slate-800/60 mt-6 pt-4">
+            کلیه کپی‌رایت‌ها و حقوق مادی و معنوی طراحی لوگو، نشان و شعار «عدنان اتو ایمپورت» متعلق به هلدینگ بازرگانی عدنان می‌باشد. (ثبت بین‌الملل وایپو و داخلی)
+        </div>
+    </footer>
+
+    <!-- APP STATE AND LOGIC CONTROLLER -->
+    <script>
+        // Global State Variable configuration
+        let appState = {
+            category: 'commercial', // commercial, temporary, freezone, veteran
+            fuel: 'gasoline',       // gasoline, hybrid, plugin, electric
+            cc: 2000,
+            year: 2026,
+            cylinder: 4,
+            priceUsd: 25000,
+            exchangeRate: 65000     // 1 USD = 65,000 Tomans
+        };
+
+        // Form button selectors mapping
+        function setCategory(category) {
+            appState.category = category;
+            
+            // Highlight active button
+            const btnIds = ['btn-cat-commercial', 'btn-cat-temporary', 'btn-cat-freezone', 'btn-cat-veteran'];
+            btnIds.forEach(id => {
+                const btn = document.getElementById(id);
+                if (id === `btn-cat-${category}`) {
+                    btn.className = "py-3 px-2 rounded-xl border text-center transition-all duration-200 bg-slate-800 border-accentGold text-accentGold flex flex-col items-center gap-2";
+                } else {
+                    btn.className = "py-3 px-2 rounded-xl border text-center transition-all duration-200 bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800/50 flex flex-col items-center gap-2";
+                }
+            });
+
+            // Adjust volume limit defaults for temporary (allowing high volume engine display)
+            const ccSliderContainer = document.getElementById('displacement-container');
+            if (category === 'temporary' || category === 'freezone') {
+                ccSliderContainer.classList.remove('opacity-50');
+            }
+
+            evaluateAndRender();
+        }
+
+        function setFuel(fuel) {
+            appState.fuel = fuel;
+            
+            const btnIds = ['btn-fuel-gasoline', 'btn-fuel-hybrid', 'btn-fuel-plugin', 'btn-fuel-electric'];
+            btnIds.forEach(id => {
+                const btn = document.getElementById(id);
+                if (id === `btn-fuel-${fuel}`) {
+                    btn.className = "py-2.5 rounded-lg border text-xs font-bold transition-all bg-slate-800 border-accentGold text-accentGold";
+                } else {
+                    btn.className = "py-2.5 rounded-lg border text-xs font-bold transition-all bg-slate-900 border-slate-800 text-slate-400";
+                }
+            });
+
+            evaluateAndRender();
+        }
+
+        function updateCC(value) {
+            appState.cc = parseInt(value);
+            document.getElementById('cc-value-badge').innerText = `${value} CC`;
+            evaluateAndRender();
+        }
+
+        function updateYear(value) {
+            appState.year = parseInt(value);
+            evaluateAndRender();
+        }
+
+        function setCylinder(cyl) {
+            appState.cylinder = cyl;
+            
+            const cyls = [3, 4, 6, 8];
+            cyls.forEach(c => {
+                const btn = document.getElementById(`btn-cyl-${c}`);
+                if (c === cyl) {
+                    btn.className = "py-2 bg-slate-800 border border-accentGold text-accentGold rounded-lg text-sm transition-all";
+                } else {
+                    btn.className = "py-2 bg-slate-900 border border-slate-800 hover:border-accentGold/30 text-slate-400 rounded-lg text-sm transition-all";
+                }
+            });
+
+            evaluateAndRender();
+        }
+
+        function updatePrice(value) {
+            const parsed = parseFloat(value);
+            appState.priceUsd = isNaN(parsed) ? 0 : parsed;
+            evaluateAndRender();
+        }
+
+        // Core business logic engine for Iranian car import laws simulation
+        function evaluateAndRender() {
+            let status = 'ALLOWED'; // ALLOWED, RESTRICTED, PROHIBITED
+            let plateType = 'NATIONAL'; // NATIONAL, TEMPORARY, FREE_ZONE, CLASSIC, PROHIBITED
+            let tariffPercent = 0;
+            let leaveDuration = 'تردد آزاد در سراسر کشور';
+            let reasons = [];
+            
+            const currentYear = 2026;
+            const vehicleAge = currentYear - appState.year;
+
+            // 1. ENGINE SYLOUETTE CONFIG
+            let carIcon = 'fa-car-side';
+            let carText = 'سدان لوکس تجاری / سهمیه فاکتور';
+            let showEco = false;
+
+            if (appState.cc >= 2500 || appState.cylinder >= 6) {
+                carIcon = 'fa-truck-pickup';
+                carText = 'شاسی بلند بزرگ / آفرود تجاری شتاب‌دار';
+            } else if (appState.fuel === 'electric' || appState.fuel === 'hybrid') {
+                carIcon = 'fa-bolt';
+                carText = 'خودروی برقی/هیبریدی نسل جدید';
+                showEco = true;
+            }
+
+            const ecoIndicator = document.getElementById('eco-status-indicator');
+            if (showEco) ecoIndicator.classList.remove('hidden');
+            else ecoIndicator.classList.add('hidden');
+
+            document.getElementById('car-silhouette-icon').className = `fa-solid ${carIcon} text-2xl text-accentGold transition-all duration-300`;
+            document.getElementById('car-silhouette-text').innerText = carText;
+
+            // 2. LAW COMPLIANCE CHECK FOR COMMERCIAL REGULAR IMPORTS (National Plate)
+            if (appState.category === 'commercial') {
+                plateType = 'NATIONAL';
+                
+                // Volume checks
+                if (appState.cc > 2500) {
+                    status = 'PROHIBITED';
+                    reasons.push('غیرمجاز: حجم موتور خودروی وارداتی بیش از مرز مجاز ۲۵۰۰ سی‌سی است (پلاک ملی تعلق نمی‌گیرد).');
+                    plateType = 'PROHIBITED';
+                } else if (appState.cc > 2000) {
+                    status = 'RESTRICTED';
+                    reasons.push('نیاز به مجوز: خودرو بین ۲۰۰۰ تا ۲۵۰۰ سی‌سی مشمول تعرفه حداکثری گمرکی است.');
+                }
+
+                // Age limits checks
+                if (vehicleAge > 5) {
+                    status = 'PROHIBITED';
+                    reasons.push('غیرمجاز: سن خودرو بالای ۵ سال است. آیین‌نامه گمرکی خودروهای کارکرده صرفاً تا سقف ۵ سال مجاز می‌باشد.');
+                    plateType = 'PROHIBITED';
+                } else if (vehicleAge > 0) {
+                    reasons.push('نکته: خودرو کارکرده ثبت شده است. ارائه استاندارد سلامت و ایمنی یورو ۵/۶ الزامی است.');
+                }
+
+                // Fuel tariff system
+                if (appState.fuel === 'electric') {
+                    tariffPercent = 4; // Special encouragement for EVs
+                    leaveDuration = 'تردد سراسری آزاد (معاف از طرح آلودگی)';
+                } else if (appState.fuel === 'hybrid' || appState.fuel === 'plugin') {
+                    tariffPercent = 15;
+                    leaveDuration = 'تردد سراسری آزاد';
+                } else {
+                    // Gasoline standard scale
+                    if (appState.cc <= 1500) tariffPercent = 55;
+                    else if (appState.cc <= 2000) tariffPercent = 75;
+                    else tariffPercent = 95;
+                    leaveDuration = 'تردد سراسری آزاد';
+                }
+            }
+
+            // 3. TEMPORARY TRANSIT (گذر موقت) REGULATIONS
+            else if (appState.category === 'temporary') {
+                plateType = 'TEMPORARY';
+                status = 'ALLOWED';
+                tariffPercent = 0; // Exempt from initial import tax, requires deposit/guarantee
+                leaveDuration = 'حداکثر ۳ ماه (قابل تمدید تا سقف ۶ ماه)';
+
+                reasons.push('نکته گذر موقت: نیاز به ثبت سپرده بانکی (تضمین گمرک) یا ارائه کارنه دوپاساژ معتبر بین‌المللی.');
+                
+                if (appState.cc > 2500) {
+                    status = 'RESTRICTED';
+                    reasons.push('توجه: حجم موتور بالای ۲۵۰۰ سی‌سی نیاز به تاییدیه مجوز اصالت ورود خودرو سنگین دارد.');
+                }
+
+                if (vehicleAge >= 50) {
+                    plateType = 'CLASSIC';
+                    status = 'ALLOWED';
+                    leaveDuration = 'تردد منوط به مجوز کلوپ تاریخی ایران';
+                    reasons.push('پلاک تاریخی: سن خودرو بالای ۵۰ سال ارزیابی شده و پلاک اختصاصی تاریخی میراث صادر می‌شود.');
+                }
+            }
+
+            // 4. REGIONAL FREE ZONES (مناطق آزاد) REGULATIONS
+            else if (appState.category === 'freezone') {
+                plateType = 'FREE_ZONE';
+                status = 'ALLOWED';
+                tariffPercent = 5; // Low regional entry fee instead of full national tariff
+                leaveDuration = '۱ ماه مرخصی خروج از محدوده در سال';
+
+                reasons.push('محدوده تردد: خودرو صرفاً مجاز به تردد در داخل مرزهای جغرافیایی منطقه آزاد مربوطه می‌باشد.');
+                reasons.push('مرخصی تردد: جهت خروج موقت از منطقه و دریافت پلاک گذرموقت شهری، تودیع ضمانت‌نامه ملکی یا بانکی الزامی است.');
+
+                if (vehicleAge > 5) {
+                    status = 'PROHIBITED';
+                    reasons.push('غیرمجاز: خودروهای با سن بالای ۵ سال اجازه ورود قانونی به بنادر مناطق آزاد را ندارند.');
+                    plateType = 'PROHIBITED';
+                }
+            }
+
+            // 5. VETERAN SPECIAL QUOTA (ایثارگران) REGULATIONS
+            else if (appState.category === 'veteran') {
+                plateType = 'NATIONAL';
+                status = 'ALLOWED';
+                tariffPercent = 10; // Highly subsidized
+                leaveDuration = 'تردد سراسری آزاد';
+
+                reasons.push('سهمیه ایثارگری: سود بازرگانی و حق ثبت سفارش این خودرو شامل تخفیف‌های حاکمیتی تا سقف ۱۰۰٪ گردیده است.');
+
+                if (vehicleAge > 0) {
+                    status = 'RESTRICTED';
+                    reasons.push('توجه: آیین‌نامه سهمیه جانبازان صرفاً برای واردات خودروهای صفر کیلومتر جدید نافذ است.');
+                }
+                if (appState.cc > 2500) {
+                    status = 'RESTRICTED';
+                    reasons.push('مجوز ویژه: حجم موتور بالای ۲۵۰۰ سی‌سی برای جانبازان معزز نیازمند ابلاغیه هیئت وزیران است.');
+                }
+            }
+
+            // Render output configurations to UI elements
+            renderLicensePlateUI(plateType);
+            renderComplianceStatus(status, reasons, tariffPercent, leaveDuration);
+            renderFinances(tariffPercent);
+        }
+
+        // Toggles plate graphic visibility and fills custom values in place
+        function renderLicensePlateUI(plateType) {
+            const plates = {
+                'NATIONAL': 'plate-content-national',
+                'TEMPORARY': 'plate-content-temporary',
+                'FREE_ZONE': 'plate-content-freezone',
+                'CLASSIC': 'plate-content-classic',
+                'PROHIBITED': 'plate-content-prohibited'
+            };
+
+            // Hide all sub-contents
+            Object.values(plates).forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+
+            // Show active plate graphic
+            document.getElementById(plates[plateType]).classList.remove('hidden');
+
+            // Apply dynamic visual numbers based on input states to make it feel extremely interactive
+            if (plateType === 'NATIONAL') {
+                document.getElementById('nat-num1').innerText = appState.cylinder + '۴';
+                document.getElementById('nat-prov').innerText = appState.year.toString().slice(-2);
+            } else if (plateType === 'TEMPORARY') {
+                document.getElementById('temp-num1').innerText = appState.cylinder + '۸';
+                document.getElementById('temp-expiry-day').innerText = appState.year + 1;
+            } else if (plateType === 'FREE_ZONE') {
+                // Dynamically select zone names depending on vehicle specs or dummy sets
+                const zones = ['اروند', 'انزلی', 'ارس', 'کیش', 'قشم', 'چابهار'];
+                const zoneFa = 'منطقه آزاد ' + zones[appState.cylinder % zones.length];
+                const zoneEn = zones[appState.cylinder % zones.length] === 'کیش' ? 'KISH' : 
+                               zones[appState.cylinder % zones.length] === 'قشم' ? 'QESHM' : 'ARVAND';
+                
+                document.getElementById('zone-name-fa').innerText = zoneFa;
+                document.getElementById('zone-name-en').innerText = zoneEn;
+                document.getElementById('zone-num-fa').innerText = appState.cc + '۵';
+                document.getElementById('zone-num-en').innerText = appState.cc + '5';
+            } else if (plateType === 'CLASSIC') {
+                document.getElementById('classic-num').innerText = appState.cc;
+            }
+        }
+
+        // Formats visual indicator colors and injects text feedback blocks
+        function renderComplianceStatus(status, reasons, tariffPercent, leaveDuration) {
+            const badge = document.getElementById('status-badge');
+            const desc = document.getElementById('status-short-desc');
+            const feedbackBox = document.getElementById('law-feedback-box');
+            
+            // Set basic status badges styling
+            if (status === 'ALLOWED') {
+                badge.innerText = 'کاملاً مجاز و تایید گمرکی';
+                badge.className = 'px-3 py-1 text-xs font-black rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+                desc.innerText = 'کلیه پارامترهای فنی این خودرو کاملاً منطبق بر بخشنامه‌های وارداتی کشور است.';
+            } else if (status === 'RESTRICTED') {
+                badge.innerText = 'دارای شرایط خاص و نیازمند تایید';
+                badge.className = 'px-3 py-1 text-xs font-black rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30';
+                desc.innerText = 'ترخیص این خودرو نیاز به پیگیری‌های کارشناسی بیشتر یا مجوز هیئت وزیران دارد.';
+            } else if (status === 'PROHIBITED') {
+                badge.innerText = 'غیرمجاز و ممنوع‌الورود';
+                badge.className = 'px-3 py-1 text-xs font-black rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30';
+                desc.innerText = 'ورود و ترخیص قطعی این خودرو به صورت رسمی امکان‌پذیر نمی‌باشد.';
+            }
+
+            // Fill details
+            document.getElementById('tariff-percent-badge').innerText = tariffPercent === 0 ? 'معاف' : `${tariffPercent}%`;
+            document.getElementById('leave-duration-badge').innerText = leaveDuration;
+
+            // Render feedback warning list
+            if (reasons.length === 0) {
+                feedbackBox.className = 'w-full p-4 rounded-xl border bg-emerald-950/20 border-emerald-800 text-emerald-200 flex flex-col gap-2 text-xs';
+                feedbackBox.innerHTML = `
+                    <div class="flex items-center gap-2 font-bold mb-1">
+                        <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                        <span>خودرو در فرم ایده‌آل گمرکی قرار دارد</span>
+                    </div>
+                    <span>هیچ مانع قانونی در ساختار فنی ثبت شده دیده نشد. آماده خرید، حمل و ترخیص مستقیم است.</span>
+                `;
+            } else {
+                feedbackBox.className = status === 'PROHIBITED' ? 
+                    'w-full p-4 rounded-xl border bg-rose-950/20 border-rose-800 text-rose-200 flex flex-col gap-2 text-xs' :
+                    'w-full p-4 rounded-xl border bg-amber-950/20 border-amber-800 text-amber-200 flex flex-col gap-2 text-xs';
+                
+                let html = `
+                    <div class="flex items-center gap-2 font-bold mb-1">
+                        <i class="fa-solid fa-circle-exclamation ${status === 'PROHIBITED' ? 'text-rose-500' : 'text-amber-500'}"></i>
+                        <span>گزارش انطباق قوانین گمرکی و عوارض:</span>
+                    </div>
+                    <ul class="list-disc pr-4 space-y-1">
+                `;
+                reasons.forEach(r => {
+                    html += `<li>${r}</li>`;
+                });
+                html += '</ul>';
+                feedbackBox.innerHTML = html;
+            }
+        }
+
+        // Runs currency conversions and mock cost breakdowns
+        function renderFinances(tariffPercent) {
+            const usdPrice = appState.priceUsd;
+            const irrExchange = appState.exchangeRate;
+            
+            // Raw vehicle price in Tomans
+            const baseToman = usdPrice * irrExchange;
+            
+            // Customs tariff calculation in Tomans
+            const tariffToman = baseToman * (tariffPercent / 100);
+            
+            // Estimated administrative costs (freight, port handling, inspection, register ordered)
+            const logisticsToman = 4500 * irrExchange; // Est. $4,500 logistics flat fee
+            
+            // Grand total
+            const grandTotalToman = baseToman + tariffToman + logisticsToman;
+
+            // Injects numbers to DOM
+            document.getElementById('cost-base-usd').innerText = `$${usdPrice.toLocaleString()}`;
+            document.getElementById('cost-tariff-irr').innerText = tariffPercent === 0 ? 'معاف (پرداخت موقت)' : `${Math.round(tariffToman / 10000000) / 100} میلیارد تومان`;
+            document.getElementById('cost-logistics-irr').innerText = `${Math.round(logisticsToman / 10000000) / 100} میلیارد تومان`;
+            document.getElementById('cost-grand-total').innerText = `${(Math.round(grandTotalToman / 10000000) / 100).toFixed(2)} میلیارد تومان`;
+        }
+
+        // Dynamic clip board helper due to iframe sandbox limits
+        function copyReport() {
+            const catNames = {
+                'commercial': 'واردات قطعی تجاری',
+                'temporary': 'ورود موقت (ترانزیت)',
+                'freezone': 'تردد در مناطق آزاد',
+                'veteran': 'سهمیه خاص جانبازان'
+            };
+            const fuelNames = {
+                'gasoline': 'بنزینی',
+                'hybrid': 'هیبرید',
+                'plugin': 'پلاگین',
+                'electric': 'تمام برقی'
+            };
+
+            const text = `گزارش شبیه‌ساز گمرک خودرو عدنان:\n\n` +
+                         `- شیوه واردات: ${catNames[appState.category]}\n` +
+                         `- پیشرانه: ${fuelNames[appState.fuel]}\n` +
+                         `- حجم موتور: ${appState.cc} cc\n` +
+                         `- سال ساخت: ${appState.year}\n` +
+                         `- تعداد سیلندر: ${appState.cylinder}\n` +
+                         `- ارزش فاکتور اعلامی: $${appState.priceUsd.toLocaleString()}\n\n` +
+                         `* محاسبات این شبیه‌ساز تحت نظارت دپارتمان ترخیص کالا عدنان می‌باشد.`;
+                         
+            // Modern copy fallback
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            // Trigger visual feedback toast
+            showToast();
+        }
+
+        function showToast() {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-5 left-5 bg-accentGold text-darkSlate px-4 py-2 rounded-xl text-xs font-bold shadow-2xl transition-all duration-300 transform translate-y-10 opacity-0 z-50 flex items-center gap-1.5';
+            toast.innerHTML = '<i class="fa-solid fa-check"></i> گزارش محاسباتی با موفقیت در کلیپ‌بورد کپی شد!';
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Initialize simulator run on first-load
+        window.onload = function() {
+            evaluateAndRender();
+        };
+    </script>
+</body>
+</html>
